@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: DevTicket API
+  version: 1.0.0
+paths:
+  /api/event:
+    get:
+      summary: Consulta o evento
+      responses:
+        '200':
+          description: Dados do evento
+  /api/registrations:
+    post:
+      summary: Faz uma inscrição
+      responses:
+        '201':
+          description: Inscrição confirmada
+        '409':
+          description: Evento lotado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: EVENT_SOLD_OUT
+                  message:
+                    type: string
+                    example: Evento lotado
