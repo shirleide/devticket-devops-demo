@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DevTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>DevTicket Conf</h1>
+        <p>Inscrições para um evento de tecnologia</p>
+        <section class="cards">
+            <div class="card"><span>Capacidade</span><strong id="capacity">-</strong></div>
+            <div class="card"><span>Inscrições</span><strong id="registered">-</strong></div>
+            <div class="card"><span>Vagas</span><strong id="available">-</strong></div>
+        </section>
+        <button id="register">Fazer inscrição</button>
+        <p id="status" aria-live="polite">Aguardando</p>
+        <pre id="response"></pre>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
