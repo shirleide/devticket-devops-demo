@@ -1,6 +1,6 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
-import { createTicketService } from './services/ticket.service.js';
+import { createTicketService, EventSoldOutError } from './services/ticket.service.js';
 
 const publicDir = fileURLToPath(new URL('../public', import.meta.url));
 
@@ -15,8 +15,16 @@ export function createApp(ticketService = createTicketService()) {
     });
 
     app.post('/api/registrations', (req, res) => {
-        const event = ticketService.register();
-        res.status(201).json({ message: 'Inscrição confirmada', event });
+        try {
+            const event = ticketService.register();
+            res.status(201).json({ message: 'Inscrição confirmada', event });
+        } catch (error) {
+            if (!(error instanceof EventSoldOutError)) {
+                throw error;
+            }
+
+            res.status(409).json({ error: error.code, message: error.message });
+        }
     });
 
     return app;
