@@ -1,6 +1,6 @@
 # Fluxo das branches
 
-Cada branch nasce da anterior.
+Cada branch nasce da anterior. As decisões de cada etapa estão em [docs/adr](adr/README.md).
 
 ```mermaid
 flowchart TD
