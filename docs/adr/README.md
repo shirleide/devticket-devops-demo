@@ -9,5 +9,6 @@ Cada decisão importante da demo tem um arquivo curto: contexto, decisão e cons
 | [0003](0003-quality-gate-obrigatorio.md) | Testes vermelhos bloqueiam a entrega | Aceita | 03-quality-gate |
 | [0004](0004-regra-no-dominio.md) | A regra de capacidade vive no serviço, não na tela | Aceita | 04-engineering-fix |
 | [0005](0005-entrega-continua-pela-main.md) | Só a main publica, e só depois do quality | Aceita | 05-continuous-delivery |
+| [0006](0006-estado-em-memoria.md) | Estado em memória nesta demo | Aceita, com limite | todas |
 
 Modelo para novas decisões: [template.md](template.md).
